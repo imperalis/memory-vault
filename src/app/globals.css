@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* ================================================================
+   MEMORY VAULT — Design System (Tailwind v4)
+   Theme: "Digital Vault Premium" — PS5 + Apple Vision Pro Glass
+   ================================================================ */
+
+@theme {
+  /* ── Typography ── */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* ── Border Radius ── */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  /* ── Base Colors (Deep Space Dark) ── */
+  --color-background: #020617;
+  --color-foreground: #f8fafc;
+  --color-surface: rgba(255, 255, 255, 0.03);
+
+  /* ── Card / Popover ── */
+  --color-card: rgba(15, 23, 42, 0.6);
+  --color-card-foreground: #f1f5f9;
+
+  /* ── Primary (Dynamic — overridden by ThemeProvider) ── */
+  --color-primary: #8b5cf6;
+  --color-primary-foreground: #f8fafc;
+
+  /* ── Secondary ── */
+  --color-secondary: #1e293b;
+  --color-secondary-foreground: #f1f5f9;
+
+  /* ── Muted ── */
+  --color-muted: #1e293b;
+  --color-muted-foreground: #94a3b8;
+
+  /* ── Accent ── */
+  --color-accent: #1e293b;
+  --color-accent-foreground: #f1f5f9;
+
+  /* ── Destructive ── */
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #f8fafc;
+
+  /* ── Borders / Input / Ring ── */
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-input: rgba(255, 255, 255, 0.08);
+  --color-ring: #8b5cf6;
+
+  /* ── Silo Accent Colors ── */
+  --color-silo-movies: #8b5cf6;
+  --color-silo-books: #f59e0b;
+  --color-silo-games: #06b6d4;
+}
+
+/* ── Force Dark Mode Globally ── */
+html {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  border-color: var(--color-border);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar Styling ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Selection ── */
+::selection {
+  background: color-mix(in srgb, var(--color-primary) 30%, transparent);
+  color: var(--color-primary-foreground);
+}
+
+/* ── Glass Utility Layer ── */
+@utility glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@utility glass-strong {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@utility glow-primary {
+  box-shadow: 0 0 20px color-mix(in srgb, var(--color-primary) 25%, transparent),
+    0 0 60px color-mix(in srgb, var(--color-primary) 10%, transparent);
+}
